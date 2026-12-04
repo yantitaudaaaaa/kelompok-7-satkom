@@ -1,0 +1,132 @@
+/* Tampil hanya saat dicetak */
+.kop-cetak,
+.info-cetak,
+.ttd-cetak {
+    display: none;
+}
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+
+    /* ---------- Sembunyikan elemen layar ---------- */
+    .page-laporan-pimpinan .sidebar,
+    .page-laporan-pimpinan header,
+    .page-laporan-pimpinan .page-title,
+    .page-laporan-pimpinan .page-subtitle,
+    .page-laporan-pimpinan .filters,
+    .page-laporan-pimpinan .search,
+    .page-laporan-pimpinan .pagination,
+    .page-laporan-pimpinan .notice {
+        display: none !important;
+    }
+
+    /* ---------- Reset tata letak ---------- */
+    .page-laporan-pimpinan,
+    .page-laporan-pimpinan .app,
+    .page-laporan-pimpinan .main,
+    .page-laporan-pimpinan .content {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .page-laporan-pimpinan .table-wrap {
+        box-shadow: none !important;
+        border: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+    }
+
+    .page-laporan-pimpinan .status {
+        background: none !important;
+        color: #000 !important;
+        padding: 0 !important;
+        font-weight: 600;
+    }
+
+    /* ---------- Kop ---------- */
+    .kop-cetak {
+        display: block !important;
+        text-align: center;
+        border-bottom: 3px double #000;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+    }
+
+    .kop-cetak img {
+        width: 70px;
+        height: 70px;
+        object-fit: contain;
+        vertical-align: middle;
+        margin-right: 14px;
+    }
+
+    .kop-cetak .kop-teks {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: left;
+    }
+
+    .kop-cetak h1 {
+        margin: 0;
+        font-size: 18px;
+        color: #000 !important;
+    }
+
+    .kop-cetak p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #000 !important;
+    }
+
+    /* ---------- Info periode ---------- */
+    .info-cetak {
+        display: block !important;
+        font-size: 12px;
+        color: #000 !important;
+        margin-bottom: 10px;
+    }
+
+    /* ---------- Tanda tangan ---------- */
+    .ttd-cetak {
+        display: block !important;
+        width: 220px;
+        margin: 40px 0 0 auto;
+        font-size: 12px;
+        text-align: center;
+        color: #000 !important;
+        page-break-inside: avoid;
+    }
+
+    .ttd-cetak .ruang-ttd {
+        height: 60px;
+    }
+
+    /* ---------- Tabel ---------- */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    th, td {
+        border: 1px solid #000 !important;
+        padding: 6px 8px !important;
+        font-size: 12px !important;
+        color: #000 !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+}
